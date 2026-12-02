@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 第3回 02: Bool・Float・Trigger の3種類を送る。
-// 01 に SetFloat(Speed)と SetTrigger(Jump)を足したもの。
+// 第3回 02: Bool と Float を送る。
+// 01 に SetFloat(Speed)をコメントで足したもの。SetTrigger(Jump)は演習で自分で書く。
 public class Mover : MonoBehaviour
 {
     public Animator animator; // Body をドラッグ
@@ -31,12 +31,6 @@ public class Mover : MonoBehaviour
 
         // 数値(Float)。早く終わった人向け: Animator の Parameters に Speed(Float)を作った人だけ、行頭の // を外す
         // animator.SetFloat("Speed", new Vector2(x, z).magnitude);
-
-        // 引き金(Trigger)。Parameters に Jump(Trigger)を作っておく
-        if (kb.spaceKey.wasPressedThisFrame)
-        {
-            animator.SetTrigger("Jump");
-        }
     }
 
     void FixedUpdate()

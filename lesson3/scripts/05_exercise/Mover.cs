@@ -1,13 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 演習: 歩く・ジャンプ・足音をつけよう(Mover.cs の TODO 1・TODO 2 を自分で書く)
-// ゴール: 矢印キーで歩く動きになり、SPACE でジャンプの動きとジャンプ音が出て、歩くと足が着くたびに足音が鳴る
+// 演習: ジャンプと着地音をつけよう(Mover.cs の TODO 1、Footsteps.cs の TODO 2)
+// ゴール: SPACE でジャンプの動きとジャンプ音が出て、着地の瞬間に着地音が鳴る
 // 準備(コードなし。スライドの演習の手順を見ながら):
-//   ・Animator Controller の Parameters に IsWalking(Bool)と Jump(Trigger)を作る
-//   ・Jump の Clip と State を作り、Transition を足す(Idle⇄Walk は Has Exit Time オフ、Jump → Idle は Has Exit Time オン)
-//   ・Walk の Clip に Animation Event(Function は FootStep)を付ける。足音は 04_footsteps の Footsteps.cs を使う
-//   ・ジャンプ音は第1回の SePlayer がそのまま鳴らす
+//   ・Parameters に Jump(Trigger)を作り、Jump の Clip(Loop Time オフ)と State を作る
+//   ・Idle → Jump、Walk → Jump(条件 Jump、Has Exit Time オフ)と、Jump → Idle(条件なし、Has Exit Time オン)
+//   ・同じフォルダの Footsteps.cs も使う(TODO 2)。ジャンプ音は第1回の SePlayer がそのまま鳴らす
 public class Mover : MonoBehaviour
 {
     public Animator animator; // Body をドラッグ
@@ -30,14 +29,15 @@ public class Mover : MonoBehaviour
         if (kb.upArrowKey.isPressed) z += 1f;
         if (kb.downArrowKey.isPressed) z -= 1f;
 
-        // TODO 1: 矢印キーを押している間だけ、Animator の IsWalking を true にしよう
-        //   ヒント1: 歩いているかは x や z が 0 でないか(x != 0f || z != 0f)
-        //   ヒント2: animator.SetBool("名前", 値);  名前は Parameters からコピーすると安全
+        // 状態(Bool)。矢印キーを押している間は true
+        bool walking = x != 0f || z != 0f;
+        animator.SetBool("IsWalking", walking);
 
+        // 数値(Float)。早く終わった人向け: Animator の Parameters に Speed(Float)を作った人だけ、行頭の // を外す
+        // animator.SetFloat("Speed", new Vector2(x, z).magnitude);
 
-        // TODO 2: SPACE を押した瞬間に、Animator の Jump を1回引こう
-        //   ヒント1: 押した瞬間だけ。Keyboard.current.spaceKey.wasPressedThisFrame(kb.spaceKey でもよい)
-        //   ヒント2: animator.SetTrigger("名前");
+        // TODO 1: SPACE を押した瞬間に、Animator の Jump を1回引こう
+        //   ヒント: スライド「Bool・Float・Trigger を送る」の ③
 
     }
 
@@ -47,6 +47,6 @@ public class Mover : MonoBehaviour
     }
 
     // ★早く終わった人へ
-    //   ・SetFloat で Speed(Float)を送り、Idle → Walk の条件を「Speed が 0.1 より大きい」に変えてみよう
-    //   ・Footsteps.cs の FootStep で、鳴らす前に source.pitch = Random.Range(0.9f, 1.1f); を書いて、足音を少しずつ変えよう
+    //   ・Any State を調べて、どの State からでもジャンプできるようにしよう
+    //   ・Speed を送り、Walk の State の Speed の Multiplier を調べて、速さに合わせて再生速度を変えよう
 }
