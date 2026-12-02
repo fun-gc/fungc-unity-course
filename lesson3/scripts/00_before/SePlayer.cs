@@ -12,7 +12,6 @@ public class SePlayer : MonoBehaviour
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            // 今鳴っている音を止めずに、重ねて鳴らす
             source.PlayOneShot(jumpClip);
         }
     }

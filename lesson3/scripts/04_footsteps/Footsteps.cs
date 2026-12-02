@@ -11,7 +11,6 @@ public class Footsteps : MonoBehaviour
     // 名前を変えたら、Event の Function 欄も同じ名前に選び直す。
     public void FootStep()
     {
-        // 足音が重なっても途切れないように PlayOneShot(第1回と同じ)
         source.PlayOneShot(stepClip);
     }
 }

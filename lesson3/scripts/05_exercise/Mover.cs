@@ -8,23 +8,20 @@ using UnityEngine.InputSystem;
 //   ・Jump の Clip と State を作り、Transition を足す(Idle⇄Walk は Has Exit Time オフ、Jump → Idle は Has Exit Time オン)
 //   ・Walk の Clip に Animation Event(Function は FootStep)を付ける。足音は 04_footsteps の Footsteps.cs を使う
 //   ・ジャンプ音は第1回の SePlayer がそのまま鳴らす
-// Animator は Body(Player の子)に付いている。Mover の animator 欄には Body をドラッグする。
 public class Mover : MonoBehaviour
 {
-    public Animator animator; // 追加: Body の Animator をドラッグ
-    private Rigidbody rb; // public をやめて private に。Start で自分で取る
+    public Animator animator; // Body をドラッグ
+    private Rigidbody rb;
     public float speed = 5f;
-    private float x, z; // Update で読んだ値を、FixedUpdate で使う
+    private float x, z;
 
     void Start()
     {
-        // 自分(このスクリプトを付けた GameObject)に付いている Rigidbody を取り出す
         rb = GetComponent<Rigidbody>();
     }
 
     void Update()
     {
-        // 入力は Update で読む(「入力・動作・衝突」第1・2回と同じ)
         var kb = Keyboard.current;
         x = 0f;
         z = 0f;
@@ -32,7 +29,6 @@ public class Mover : MonoBehaviour
         if (kb.leftArrowKey.isPressed) x -= 1f;
         if (kb.upArrowKey.isPressed) z += 1f;
         if (kb.downArrowKey.isPressed) z -= 1f;
-
 
         // TODO 1: 矢印キーを押している間だけ、Animator の IsWalking を true にしよう
         //   ヒント1: 歩いているかは x や z が 0 でないか(x != 0f || z != 0f)
@@ -47,7 +43,6 @@ public class Mover : MonoBehaviour
 
     void FixedUpdate()
     {
-        // 物理(Rigidbody)は FixedUpdate で動かす。y は今の値のまま
         rb.linearVelocity = new Vector3(x * speed, rb.linearVelocity.y, z * speed);
     }
 
